@@ -1,0 +1,43 @@
+
+package pk.bakhtawar.bisemardan
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.os.Bundle
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.webkit.WebChromeClient
+import android.widget.FrameLayout
+import android.widget.ProgressBar
+import android.graphics.Color
+import android.view.Gravity
+
+class MainActivity : Activity() {
+    private lateinit var web: WebView
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        web = WebView(this)
+        web.settings.javaScriptEnabled = true
+        web.settings.domStorageEnabled = true
+
+        web.webViewClient = WebViewClient()
+        web.webChromeClient = WebChromeClient()
+
+        window.statusBarColor = Color.rgb(8, 43, 89)
+        window.navigationBarColor = Color.rgb(8, 43, 89)
+
+        setContentView(web)
+        web.loadUrl("file:///android_asset/index.html")
+    }
+
+    override fun onBackPressed() {
+        if (web.canGoBack()) {
+            web.goBack()
+        } else {
+            super.onBackPressed()
+        }
+    }
+}
